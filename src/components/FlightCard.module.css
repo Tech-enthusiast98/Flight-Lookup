@@ -1,0 +1,224 @@
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 24px 28px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    animation: fadeSlideIn 0.35s ease both;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    border-color: var(--color-accent-subtle);
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.airlineInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.airlineLogo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-alt));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.airlineName {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.flightNumber {
+    margin: 2px 0 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: 0.05em;
+}
+
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid;
+    letter-spacing: 0.03em;
+}
+
+.statusDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* Route */
+.route {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.airport {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.airportRight {
+    text-align: right;
+    align-items: flex-end;
+}
+
+.airportCode {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-text);
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.cityName {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.time {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent-light);
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+}
+
+.date {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
+
+.timezone {
+    font-size: 0.78rem;
+    color: var(--color-text-dim);
+    font-weight: 500;
+}
+
+.tzFull {
+    opacity: 0.7;
+}
+
+/* Path */
+.pathContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 120px;
+}
+
+.pathLine {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+}
+
+.pathDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-border);
+    border: 2px solid var(--color-accent-subtle);
+    flex-shrink: 0;
+}
+
+.pathTrack {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-border), var(--color-accent-subtle));
+}
+
+.planeIcon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 6px var(--color-accent-glow));
+}
+
+.duration {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 520px) {
+    .airportCode {
+        font-size: 1.5rem;
+    }
+
+    .time {
+        font-size: 1rem;
+    }
+
+    .pathContainer {
+        min-width: 80px;
+    }
+
+    .card {
+        padding: 18px 16px;
+    }
+
+    .tzFull {
+        display: none;
+    }
+}
