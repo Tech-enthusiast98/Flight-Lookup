@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ✈️ Flight Lookup
 
-## Getting Started
+A modern, real-time flight tracking web app built with **Next.js 15** and **TypeScript**. Search for any flight by number and instantly see departure & arrival details, time zones, durations, and live status.
 
-First, run the development server:
+![Flight Lookup Screenshot](./public/screenshot.png)
+
+---
+
+## 🚀 Features
+
+- 🔍 **Smart Search** — Search by flight number (e.g. `EK215`, `AA101`)
+- 🕐 **Time Zone Display** — Shows both local departure & arrival times with IANA timezone labels
+- 📍 **Route Details** — Airport codes, city, and country for every flight
+- 🟢 **Live Status Badges** — On Time, Delayed, Boarding, Landed, Cancelled
+- 🕓 **Recent Searches** — Instantly re-run your last 5 searches from quick-access chips
+- 🔗 **Shareable Links** — Every search updates the URL (`?q=EK215`) so you can share or bookmark results
+- ⚡ **Blazing Fast** — Built on the Next.js App Router with server-side API routes
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer      | Technology                |
+|------------|---------------------------|
+| Framework  | Next.js 15 (App Router)   |
+| Language   | TypeScript                |
+| Styling    | CSS Modules               |
+| API        | Next.js Route Handlers    |
+| Data       | Mock flight data (in-memory) |
+
+---
+
+## 📦 Getting Started
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/Tech-enthusiast98/Flight-Lookup.git
+cd Flight-Lookup
+
+# Install dependencies
+npm install
+
+# Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔎 Searchable Flights (Mock Data)
 
-## Learn More
+| Flight    | Airline             | Route             | Status   |
+|-----------|---------------------|-------------------|----------|
+| AA101     | American Airlines   | JFK → LAX         | On Time  |
+| AA202     | American Airlines   | ORD → MIA         | Delayed  |
+| UA100     | United Airlines     | SFO → EWR         | Boarding |
+| UA305     | United Airlines     | DEN → LHR         | Landed   |
+| BA287     | British Airways     | LHR → JFK         | On Time  |
+| BA490     | British Airways     | LHR → DXB         | On Time  |
+| EK215     | Emirates            | DXB → SYD         | On Time  |
+| EK501     | Emirates            | DXB → CDG         | Delayed  |
+| DL402     | Delta Air Lines     | ATL → NRT         | On Time  |
+| SQ321     | Singapore Airlines  | SIN → JFK         | On Time  |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── api/flights/route.ts   # Mock flight API endpoint
+│   ├── page.tsx               # Main search page
+│   ├── page.module.css        # Page styles
+│   ├── globals.css            # Global styles
+│   └── layout.tsx             # Root layout
+├── components/
+│   ├── FlightCard.tsx         # Flight result card
+│   ├── FlightCard.module.css
+│   ├── FlightSearchForm.tsx   # Search input form
+│   └── FlightSearchForm.module.css
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📄 License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT

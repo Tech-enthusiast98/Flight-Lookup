@@ -1,35 +1,95 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import FlightSearchForm from "@/components/FlightSearchForm";
 import FlightCard from "@/components/FlightCard";
 import type { Flight } from "@/app/api/flights/route";
 import styles from "./page.module.css";
 
+const MAX_RECENT = 5;
+const STORAGE_KEY = "flight_recent_searches";
+
 type SearchState = "idle" | "loading" | "results" | "error";
 
-export default function HomePage() {
+function HomePageInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [searchState, setSearchState] = useState<SearchState>("idle");
   const [flights, setFlights] = useState<Flight[]>([]);
   const [lastQuery, setLastQuery] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
-  const handleSearch = async (query: string) => {
-    setSearchState("loading");
-    setLastQuery(query);
-    setFlights([]);
-    setErrorMsg("");
-
+  // Load recent searches from localStorage on mount
+  useEffect(() => {
     try {
-      const res = await fetch(`/api/flights?q=${encodeURIComponent(query)}`);
-      if (!res.ok) throw new Error("API error");
-      const data = await res.json();
-      setFlights(data.flights);
-      setSearchState("results");
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) setRecentSearches(JSON.parse(stored));
     } catch {
-      setErrorMsg("Failed to fetch flights. Please try again.");
-      setSearchState("error");
+      // ignore
     }
+  }, []);
+
+  const saveRecentSearch = useCallback((query: string) => {
+    setRecentSearches((prev) => {
+      const updated = [
+        query,
+        ...prev.filter((q) => q.toLowerCase() !== query.toLowerCase()),
+      ].slice(0, MAX_RECENT);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  }, []);
+
+  const performSearch = useCallback(
+    async (query: string) => {
+      if (!query.trim()) return;
+      setSearchState("loading");
+      setLastQuery(query);
+      setFlights([]);
+      setErrorMsg("");
+
+      // Sync URL
+      router.replace(`?q=${encodeURIComponent(query)}`, { scroll: false });
+
+      try {
+        const res = await fetch(`/api/flights?q=${encodeURIComponent(query)}`);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        setFlights(data.flights);
+        setSearchState("results");
+        saveRecentSearch(query.toUpperCase());
+      } catch {
+        setErrorMsg("Failed to fetch flights. Please try again.");
+        setSearchState("error");
+      }
+    },
+    [router, saveRecentSearch]
+  );
+
+  // On mount: if URL has ?q=, perform that search automatically
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q) performSearch(q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleRemoveRecent = (query: string) => {
+    setRecentSearches((prev) => {
+      const updated = prev.filter((q) => q !== query);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
   };
 
   const isLoading = searchState === "loading";
@@ -59,7 +119,44 @@ export default function HomePage() {
 
       {/* Search */}
       <section className={styles.searchSection} aria-label="Flight search">
-        <FlightSearchForm onSearch={handleSearch} isLoading={isLoading} />
+        <FlightSearchForm onSearch={performSearch} isLoading={isLoading} />
+
+        {/* Recent Searches */}
+        {recentSearches.length > 0 && (
+          <div className={styles.recentSearches} aria-label="Recent searches">
+            <span className={styles.recentLabel}>Recent:</span>
+            <div className={styles.chipRow}>
+              {recentSearches.map((q) => (
+                <div key={q} className={styles.chip}>
+                  <button
+                    className={styles.chipBtn}
+                    onClick={() => performSearch(q)}
+                    aria-label={`Search again for ${q}`}
+                  >
+                    ✈ {q}
+                  </button>
+                  <button
+                    className={styles.chipRemove}
+                    onClick={() => handleRemoveRecent(q)}
+                    aria-label={`Remove ${q} from recent searches`}
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Shareable link notice */}
+        {searchState === "results" && (
+          <p className={styles.shareHint}>
+            🔗 Share this search:{" "}
+            <span className={styles.shareUrl}>
+              {typeof window !== "undefined" ? window.location.href : ""}
+            </span>
+          </p>
+        )}
       </section>
 
       {/* Results */}
@@ -114,5 +211,13 @@ export default function HomePage() {
         </section>
       )}
     </main>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <Suspense>
+      <HomePageInner />
+    </Suspense>
   );
 }

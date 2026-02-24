@@ -240,3 +240,91 @@
     gap: 36px;
   }
 }
+
+/* ======= Recent Searches ======= */
+.recentSearches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.recentLabel {
+  font-size: 0.78rem;
+  color: var(--color-text-dim);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent-subtle);
+  background: rgba(129, 140, 248, 0.08);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--color-accent);
+}
+
+.chipBtn {
+  background: none;
+  border: none;
+  color: var(--color-accent-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.chipBtn:hover {
+  color: var(--color-text);
+}
+
+.chipRemove {
+  background: none;
+  border: none;
+  border-left: 1px solid var(--color-accent-subtle);
+  color: var(--color-text-dim);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.chipRemove:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ======= Share Hint ======= */
+.shareHint {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--color-text-dim);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shareUrl {
+  color: var(--color-accent-light);
+  font-family: monospace;
+  word-break: break-all;
+  opacity: 0.85;
+}
