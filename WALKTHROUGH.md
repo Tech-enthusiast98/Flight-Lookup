@@ -1,12 +1,12 @@
-# Flight Lookup App — Walkthrough
+# ✈️ Flight Lookup App — Walkthrough
 
 ## What Was Built
 
-A premium dark-mode **Next.js 16** flight lookup app deployed locally at `http://localhost:3000`.
+A premium dark-mode **Next.js 15** flight lookup app deployed locally at `http://localhost:3000`.
 
 | Layer | Details |
 |---|---|
-| Framework | Next.js 16 · App Router · TypeScript |
+| Framework | Next.js 15 · App Router · TypeScript |
 | Styling | Vanilla CSS Modules · Google Inter font |
 | API | Mock `GET /api/flights?q=` route (10 flights) |
 | Components | `FlightSearchForm`, `FlightCard` |
@@ -18,11 +18,12 @@ A premium dark-mode **Next.js 16** flight lookup app deployed locally at `http:/
 
 ## Key Files
 
-- [route.ts](file:///c:/Users/AkshayakumarKM/.gemini/antigravity/playground/ionic-zenith/src/app/api/flights/route.ts) — Mock API with 10 flights, filtered by query
-- [page.tsx](file:///c:/Users/AkshayakumarKM/.gemini/antigravity/playground/ionic-zenith/src/app/page.tsx) — Main page with hero, search & results
-- [FlightCard.tsx](file:///c:/Users/AkshayakumarKM/.gemini/antigravity/playground/ionic-zenith/src/components/FlightCard.tsx) — Flight result card with route path visual
-- [FlightSearchForm.tsx](file:///c:/Users/AkshayakumarKM/.gemini/antigravity/playground/ionic-zenith/src/components/FlightSearchForm.tsx) — Search input with loading state
-- [globals.css](file:///c:/Users/AkshayakumarKM/.gemini/antigravity/playground/ionic-zenith/src/app/globals.css) — Design tokens and dark theme
+- `src/app/api/flights/route.ts` — Mock API with 10 flights, filtered by query
+- `src/app/page.tsx` — Main page with hero, search, recent searches & results
+- `src/components/FlightCard.tsx` — Flight result card with route path visual
+- `src/components/FlightSearchForm.tsx` — Search input with loading state
+- `src/app/globals.css` — Design tokens and dark theme
+- `README.md` — Full project documentation
 
 ---
 
@@ -38,18 +39,30 @@ All 3 test scenarios passed with **zero console errors**.
 
 ---
 
-## Screenshots
+## Recent Updates (Feb 2026)
 
-````carousel
-![Initial page load — hero and search form](C:\Users\AkshayakumarKM\.gemini\antigravity\brain\6edc8693-8a01-4464-8580-77e5d5c7b7ed\initial_page_load_1771832890526.png)
-<!-- slide -->
-![Search "AA" — 2 results shown](C:\Users\AkshayakumarKM\.gemini\antigravity\brain\6edc8693-8a01-4464-8580-77e5d5c7b7ed\aa_results_search_1771832940730.png)
-<!-- slide -->
-![Search "UA100" — 1 precise result](C:\Users\AkshayakumarKM\.gemini\antigravity\brain\6edc8693-8a01-4464-8580-77e5d5c7b7ed\ua100_results_search_1771832986898.png)
-<!-- slide -->
-![Search "XXXXXX" — clean empty state](C:\Users\AkshayakumarKM\.gemini\antigravity\brain\6edc8693-8a01-4464-8580-77e5d5c7b7ed\xxxxxx_results_final_1771833090802.png)
-````
+Three new features were added:
 
-## Browser Recording
+### 1. 📄 README.md
+Full project documentation added to the repo root, covering features, tech stack, getting started guide, and project structure.
 
-![Full session recording](C:\Users\AkshayakumarKM\.gemini\antigravity\brain\6edc8693-8a01-4464-8580-77e5d5c7b7ed\flight_lookup_test_1771832866733.webp)
+### 2. 🕓 Recent Searches
+- Last 5 searches are saved to **localStorage** and shown as chips below the search bar
+- Click a chip to re-run that search instantly
+- Each chip has an **×** button to remove it individually
+- Persists across page reloads
+
+### 3. 🔗 Shareable Links
+- Every search syncs the query to the URL: `http://localhost:3000/?q=EK215`
+- Visiting a URL with `?q=` triggers the search automatically
+- A **"🔗 Share this search"** hint is displayed after results load
+
+---
+
+## Commits
+
+| Hash | Message |
+|---|---|
+| `09e7c50` | Initial commit: Flight Lookup project |
+| `96ce1c2` | Adding walkthrough File |
+| `8475aba` | Add README, recent searches, and shareable links |
